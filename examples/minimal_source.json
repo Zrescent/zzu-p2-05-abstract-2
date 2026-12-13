@@ -1,0 +1,9 @@
+{
+  "notice": "Synthetic interface example only; not a real study.",
+  "columns": ["group", "value", "unit"],
+  "rows": [
+    {"group": "合成组 A", "value": 8, "unit": "a.u."},
+    {"group": "合成组 B", "value": 14, "unit": "a.u."}
+  ],
+  "candidate_note": "A descriptive alternative is intentionally not selected."
+}

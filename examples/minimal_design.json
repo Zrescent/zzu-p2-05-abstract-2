@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "mode": "generate",
+  "title": "合成图形摘要：组别指标比较",
+  "canvas": {"width": 1200, "height": 675, "background": "#F4F7FB"},
+  "question": {
+    "text": "两个合成组别的指标是否存在数值差异？",
+    "source_id": "S1",
+    "locator": "columns and rows"
+  },
+  "methods": [
+    {"id": "M1", "text": "读取两组合成指标", "source_id": "S1", "locator": "rows"},
+    {"id": "M2", "text": "按组别比较数值", "source_id": "S1", "locator": "group,value"}
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "合成组 B 的指标高于合成组 A",
+      "relation": "associational",
+      "status": "supported",
+      "selected": true,
+      "selection_reason": "直接对应研究问题，且组别、数值和单位均可定位。",
+      "limitations": ["合成数据只用于接口演示"],
+      "evidence": [
+        {
+          "source_id": "S1",
+          "locator": "rows[0:2].group,value,unit",
+          "summary": "A=8 a.u.; B=14 a.u.",
+          "visual": {
+            "unit": "a.u.",
+            "direction": "数值越高代表指标水平越高",
+            "data_nature": "synthetic",
+            "scale": {"min": 0, "max": 20, "ticks": [0, 5, 10, 15, 20]},
+            "groups": [
+              {"id": "A", "label": "合成组 A", "value": 8, "display_value": "8", "color": "#2563EB"},
+              {"id": "B", "label": "合成组 B", "value": 14, "display_value": "14", "color": "#F59E0B"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "合成数据可用于描述组别构成",
+      "relation": "descriptive",
+      "status": "supported",
+      "selected": false,
+      "selection_reason": "作为候选主张保留，但不占据核心结果面板。",
+      "tradeoff_reason": "偏离组别差异这一问题，信息增量低于 C1。",
+      "limitations": ["不能推断指标差异"],
+      "evidence": [
+        {"source_id": "S1", "locator": "candidate_note", "summary": "descriptive alternative"}
+      ]
+    }
+  ],
+  "primary_visual": {"claim_id": "C1", "kind": "bar"},
+  "conclusion": {
+    "text": "在该合成示例中，B 组指标更高；不构成真实研究结论。",
+    "claim_ids": ["C1"],
+    "limitations": ["仅演示接口，不能外推"]
+  },
+  "sources": [
+    {"id": "S1", "path": "minimal_source.json", "media_type": "application/json", "note": "Synthetic interface fixture"}
+  ],
+  "uncertainties": []
+}

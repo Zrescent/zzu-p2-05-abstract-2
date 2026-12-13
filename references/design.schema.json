@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "graphical-abstract-design-1.0",
+  "title": "Evidence-reviewed graphical abstract design",
+  "type": "object",
+  "required": ["schema_version", "claims", "sources"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "mode": {"enum": ["generate", "edit_source"], "default": "generate"},
+    "title": {"type": "string"},
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {"type": "number", "minimum": 400, "maximum": 6000},
+        "height": {"type": "number", "minimum": 250, "maximum": 6000},
+        "background": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+      },
+      "required": ["width", "height"]
+    },
+    "question": {"$ref": "#/$defs/sourcedText"},
+    "methods": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {"$ref": "#/$defs/sourcedText"},
+          {"type": "object", "required": ["id"], "properties": {"id": {"type": "string", "minLength": 1}}}
+        ]
+      },
+      "minItems": 1
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "relation", "evidence", "limitations", "selected", "selection_reason"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1},
+          "relation": {"enum": ["causal", "associational", "descriptive"]},
+          "status": {"enum": ["supported", "limited", "missing_evidence"], "default": "supported"},
+          "selected": {"type": "boolean"},
+          "selection_reason": {"type": "string", "minLength": 1},
+          "tradeoff_reason": {"type": "string"},
+          "missing_reason": {"type": "string"},
+          "limitations": {"type": "array", "items": {"type": "string"}},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "locator"],
+              "properties": {
+                "source_id": {"type": "string", "minLength": 1},
+                "locator": {"type": "string", "minLength": 1},
+                "summary": {"type": "string"},
+                "visual": {"$ref": "#/$defs/visual"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "primary_visual": {
+      "type": "object",
+      "properties": {
+        "claim_id": {"type": "string"},
+        "kind": {"enum": ["bar", "qualitative"]},
+        "schematic": {"type": "boolean"}
+      },
+      "required": ["claim_id", "kind"]
+    },
+    "conclusion": {
+      "type": "object",
+      "required": ["text", "claim_ids", "limitations"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "claim_ids": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "media_type": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "source_svg": {
+      "type": "object",
+      "required": ["path", "edits"],
+      "properties": {
+        "path": {"type": "string"},
+        "edits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["target_id", "operation", "reason", "claim_id", "source_id"],
+            "properties": {
+              "target_id": {"type": "string"},
+              "operation": {"enum": ["set_text", "set_attribute", "remove"]},
+              "attribute": {"type": "string"},
+              "value": {},
+              "reason": {"type": "string"},
+              "claim_id": {"type": "string"},
+              "source_id": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "uncertainties": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "sourcedText": {
+      "type": "object",
+      "required": ["text", "source_id", "locator"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "source_id": {"type": "string"},
+        "locator": {"type": "string"}
+      }
+    },
+    "visual": {
+      "type": "object",
+      "required": ["unit", "direction", "data_nature", "scale", "groups"],
+      "properties": {
+        "unit": {"type": "string", "minLength": 1},
+        "direction": {"type": "string", "minLength": 1},
+        "data_nature": {"enum": ["measured", "computed", "derived", "synthetic"]},
+        "scale": {
+          "type": "object",
+          "required": ["min", "max", "ticks"],
+          "properties": {
+            "min": {"type": "number"},
+            "max": {"type": "number"},
+            "ticks": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "number"}}
+          }
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "value"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "label": {"type": "string", "minLength": 1},
+              "legend_label": {"type": "string"},
+              "value": {"type": "number"},
+              "display_value": {"type": "string"},
+              "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
